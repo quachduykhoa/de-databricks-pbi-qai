@@ -1,0 +1,34 @@
+bundle:
+  name: d_shop_flc_pipeline
+
+variables:
+  catalog_name:
+    description: "Catalog đích theo từng môi trường"
+    default: "workspace"
+
+resources:
+  jobs:
+    job_d_shop_flc_etl:
+      name: "[${bundle.target}] job_d_shop_flc_etl"
+      tasks:
+        - task_key: build_dim_fact
+          notebook_task:
+            notebook_path: ./Tuan_3/d_shop_flc_scd2
+            base_parameters:
+              catalog: ${var.catalog_name}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog_name: "dev_dshop"
+
+  uat:
+    variables:
+      catalog_name: "uat_dshop"
+
+  prod:
+    mode: production
+    variables:
+      catalog_name: "prod_dshop"
