@@ -13,7 +13,7 @@ resources:
       tasks:
         - task_key: build_dim_fact
           notebook_task:
-            notebook_path: ./Tuan_3/d_shop_flc_scd2
+            notebook_path: ./Tuan_3/d_shop_flc_scd2.ipynb
             base_parameters:
               catalog: ${var.catalog_name}
 
