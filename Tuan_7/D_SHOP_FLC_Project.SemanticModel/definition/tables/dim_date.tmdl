@@ -1,0 +1,72 @@
+table dim_date
+	lineageTag: aaf48b51-f36d-43d7-8eb1-23207039667d
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 22d8469e-8bcc-43d6-a278-07be0acd560e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 40188aca-7243-499b-a96b-d0f89be4894f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		formatString: 0
+		lineageTag: f795b01c-3873-4eef-a88e-746c4cebe2b0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		lineageTag: 283535a8-412e-4f63-b9f5-a51ea5ed0a7b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNum
+		formatString: 0
+		lineageTag: 451cc04b-8f58-471e-a5a1-524a3a8f11d3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		lineageTag: 806e13d5-0363-4463-a4f0-4212e4c3b196
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayOfWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2026, 11, 1), DATE(2026, 11, 30)),
+				    "Year", YEAR([Date]),
+				    "MonthNo", MONTH([Date]),
+				    "MonthName", FORMAT([Date], "yyyy-MM"),
+				    "WeekNum", WEEKNUM([Date], 2),
+				    "DayOfWeek", FORMAT([Date], "ddd")
+				)
+
+	annotation PBI_Id = 51113e40167e408c98f42cc266dc3865
+

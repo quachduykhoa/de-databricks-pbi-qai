@@ -1,0 +1,30 @@
+table user_shop_access
+	lineageTag: e3376d0e-531b-45d4-b441-41bd0249c185
+
+	column user_email
+		dataType: string
+		lineageTag: 64043e1b-b3de-41ca-9ba4-ac097be74e22
+		summarizeBy: none
+		sourceColumn: user_email
+
+		annotation SummarizationSetBy = Automatic
+
+	column shop_id
+		dataType: string
+		lineageTag: dd386c6d-adc2-40a1-beb7-5aa674462b7e
+		summarizeBy: none
+		sourceColumn: shop_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition user_shop_access = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wyk3MS0xPLdJLdEitSMwtyEnVS87PVdJRCjYAAkOlWB0kJUnkqjFSio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [user_email = _t, shop_id = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"user_email", type text}, {"shop_id", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

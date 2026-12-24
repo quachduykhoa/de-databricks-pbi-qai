@@ -1,0 +1,28 @@
+DEFINE
+	VAR __DS0FilterTable = 
+		FILTER(
+			KEEPFILTERS(VALUES('dim_date'[Date])),
+			AND('dim_date'[Date] >= DATE(2026, 11, 1), 'dim_date'[Date] < DATE(2026, 12, 1))
+		)
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({"Central"}, 'd_shop_flc'[region])
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			ROLLUPADDISSUBTOTAL('d_shop_flc'[region], "IsGrandTotalRowTotal"),
+			__DS0FilterTable,
+			__DS0FilterTable2,
+			"Total_Revenue", '_Measures'[Total Revenue],
+			"Total_Quantity", '_Measures'[Total Quantity],
+			"v__Revenue_Contribution", '_Measures'[% Revenue Contribution]
+		)
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(502, __DS0Core, [IsGrandTotalRowTotal], 0, [Total_Revenue], 0, 'd_shop_flc'[region], 1)
+
+EVALUATE
+	__DS0PrimaryWindowed
+
+ORDER BY
+	[IsGrandTotalRowTotal] DESC, [Total_Revenue] DESC, 'd_shop_flc'[region]

@@ -1,0 +1,32 @@
+table 'Time Calc'
+	lineageTag: 4b07c4cc-9536-4d17-84c1-56e33ec98526
+
+	calculationGroup
+
+		calculationItem 'Actual ' = SELECTEDMEASURE()
+
+		calculationItem MTD = CALCULATE(SELECTEDMEASURE(), DATESMTD(dim_date[Date]))
+
+		calculationItem 'Prev Day' = CALCULATE(SELECTEDMEASURE(), DATEADD(dim_date[Date], -1, DAY))
+
+	column 'Time Metric'
+		dataType: string
+		lineageTag: bf30f91d-ea44-4566-8057-6be27bc19c65
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: adeb6160-3a6a-499c-a539-7e899d3c9308
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Time Calc' = calculationGroup
+		mode: import
+

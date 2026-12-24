@@ -1,0 +1,131 @@
+table d_shop_flc
+	lineageTag: 4bd4378f-90f7-4115-8909-f96f363a15de
+
+	column shop_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 090a960b-b52e-4797-937b-39f5240b8687
+		summarizeBy: none
+		sourceColumn: shop_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column shop_id
+		dataType: string
+		lineageTag: aea35edd-2318-4208-a202-105078cace9a
+		summarizeBy: none
+		sourceColumn: shop_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shop_name
+		dataType: string
+		lineageTag: c7dce74d-ab32-42a9-9382-c76336b26d6e
+		summarizeBy: none
+		sourceColumn: shop_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column province
+		dataType: string
+		lineageTag: 992d932e-0048-40d1-8fd4-9d2b76714ba2
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 8ecebc20-58fd-4099-af74-79446c518587
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column shop_type
+		dataType: string
+		lineageTag: d1e55c8e-1bd9-46e0-85f6-9b7c92cbc58d
+		summarizeBy: none
+		sourceColumn: shop_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_shop_id
+		dataType: string
+		lineageTag: b04c25e3-e8e3-4efe-bb5a-9fa56b49128f
+		summarizeBy: none
+		sourceColumn: parent_shop_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column asm_id
+		dataType: string
+		lineageTag: 55fecb5e-79a6-4fc3-b958-6a2c3d72a5f9
+		summarizeBy: none
+		sourceColumn: asm_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rsm_id
+		dataType: string
+		lineageTag: c9ff1b2a-8163-4af8-b725-0263b6f695bf
+		summarizeBy: none
+		sourceColumn: rsm_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: a7ee5260-752f-4ca4-8702-72969bd8e014
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_from
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8b65055c-79f9-48a7-8ac4-9ab032a395f9
+		summarizeBy: none
+		sourceColumn: effective_from
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column effective_to
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 94c580b0-fd4f-437b-8018-aac8ca3bdf0f
+		summarizeBy: none
+		sourceColumn: effective_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e93c4374-9129-460d-b1ef-22a9643dc194
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_shop_flc = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs(P_ServerHostname, P_HTTPPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    workspace_Database = Source{[Name=P_CatalogName,Kind="Database"]}[Data],
+				    gold_dshop_Schema = workspace_Database{[Name="gold_dshop",Kind="Schema"]}[Data],
+				    d_shop_flc_Table = gold_dshop_Schema{[Name="d_shop_flc",Kind="Table"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(d_shop_flc_Table,{"created_at", "updated_at"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

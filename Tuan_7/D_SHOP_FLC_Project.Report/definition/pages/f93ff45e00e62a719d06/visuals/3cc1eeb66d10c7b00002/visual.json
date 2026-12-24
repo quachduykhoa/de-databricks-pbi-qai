@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "3cc1eeb66d10c7b00002",
+  "position": {
+    "x": 1355.2941176470588,
+    "y": 203.29411764705881,
+    "z": 5000,
+    "height": 152.47058823529412,
+    "width": 231.52941176470588,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active Selling Shops"
+                }
+              },
+              "queryRef": "_Measures.Active Selling Shops",
+              "nativeQueryRef": "Active Selling Shops"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

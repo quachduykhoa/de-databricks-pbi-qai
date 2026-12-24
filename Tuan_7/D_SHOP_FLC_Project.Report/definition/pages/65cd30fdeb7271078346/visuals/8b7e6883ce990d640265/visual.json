@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "8b7e6883ce990d640265",
+  "position": {
+    "x": 10.291629675538953,
+    "y": 290.22395685019848,
+    "z": 1000,
+    "height": 681.30588452067877,
+    "width": 804.80544062714614,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_shop_flc"
+                    }
+                  },
+                  "Property": "shop_name"
+                }
+              },
+              "queryRef": "d_shop_flc.shop_name",
+              "nativeQueryRef": "shop_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_shop_flc"
+                    }
+                  },
+                  "Property": "shop_id"
+                }
+              },
+              "queryRef": "d_shop_flc.shop_id",
+              "nativeQueryRef": "shop_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_master"
+                    }
+                  },
+                  "Property": "product_name"
+                }
+              },
+              "queryRef": "product_master.product_name",
+              "nativeQueryRef": "product_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_shop_flc"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "d_shop_flc.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                }
+              },
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Quantity"
+                }
+              },
+              "queryRef": "_Measures.Total Quantity",
+              "nativeQueryRef": "Total Quantity"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

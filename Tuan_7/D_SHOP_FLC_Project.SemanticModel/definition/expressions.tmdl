@@ -1,0 +1,31 @@
+expression RangeStart = #datetime(2026, 11, 1, 0, 0, 0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+	lineageTag: 980142be-952f-4bc6-b59d-fd7b67053347
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = DateTime
+
+expression RangeEnd = #datetime(2026, 12, 1, 0, 0, 0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+	lineageTag: 25550ccb-52f7-49a6-ac62-c31405772c51
+
+	annotation PBI_ResultType = DateTime
+
+expression P_HTTPPath = "/sql/1.0/warehouses/b4f945982080c640" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cc66c119-a4ad-48ec-bbce-94308ed97392
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression P_ServerHostname = "dbc-03bac790-c43e.cloud.databricks.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: eda36313-200e-4edd-b260-ffb1aff99c30
+
+	annotation PBI_ResultType = Text
+
+expression P_CatalogName = "workspace" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 87c175b0-27f2-46d3-ace6-f91c1281900f
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

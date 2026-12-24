@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>D_SHOP_FLC Embedded Portal</title>
+  <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
+  <style>
+    body { font-family: Segoe UI, sans-serif; margin: 20px; }
+    #reportContainer { height: 600px; width: 100%; border: 1px solid #ccc; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h2>Cổng Nội Bộ — Báo cáo D_SHOP_FLC (Power BI Embedded)</h2>
+  <label>Chọn user đăng nhập giả lập: </label>
+  <select id="userSelect">
+    <option value="manager_a">Manager A (chỉ xem S00001)</option>
+    <option value="manager_ab">Manager AB (xem S00001 + S00002)</option>
+    <option value="hacker">User không hợp lệ (test bị chặn 403)</option>
+  </select>
+  <button onclick="loadReport()">Tải báo cáo</button>
+  <pre id="statusLog"></pre>
+  <div id="reportContainer"></div>
+
+  <script>
+    async function loadReport() {
+      const user = document.getElementById("userSelect").value;
+      const res = await fetch(`/api/embed-config?user=${user}`);
+      const cfg = await res.json();
+      document.getElementById("statusLog").textContent = JSON.stringify(cfg, null, 2);
+      if (!res.ok) return;
+
+      if (cfg.mode === "MOCK") {
+        document.getElementById("reportContainer").innerHTML =
+          `<p style="padding:20px"><b>[CHẾ ĐỘ MÔ PHỎNG]</b> Backend đã xác thực <code>${cfg.appliedIdentity.username}</code> với Role <code>${cfg.appliedIdentity.roles}</code>. Khi gắn Capacity + Service Principal thật (<code>USE_MOCK_EMBED=false</code>), <code>powerbi.embed()</code> sẽ render report tại đây.</p>`;
+        return;
+      }
+
+      const models = window["powerbi-client"].models;
+      powerbi.reset(document.getElementById("reportContainer"));
+      powerbi.embed(document.getElementById("reportContainer"), {
+        type: "report",
+        id: cfg.reportId,
+        embedUrl: cfg.embedUrl,
+        accessToken: cfg.embedToken,
+        tokenType: models.TokenType.Embed,
+        settings: { panes: { filters: { visible: false } } }
+      });
+    }
+  </script>
+</body>
+</html>

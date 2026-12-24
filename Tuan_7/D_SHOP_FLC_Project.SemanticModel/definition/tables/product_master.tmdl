@@ -1,0 +1,51 @@
+table product_master
+	lineageTag: 61b16ec1-697d-44d4-ab8d-aba55274f0b4
+
+	column product_id
+		dataType: string
+		lineageTag: 9b8c0659-0624-4dda-a436-c0a256288faa
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 8aac1146-3941-477c-b747-7c20e8bdd662
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: e9df6c4d-3ec8-40e4-89da-1c5384b597e0
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: int64
+		formatString: 0
+		lineageTag: db218ed3-8de6-4d3d-84cf-bc7692656809
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	partition product_master = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs(P_ServerHostname, P_HTTPPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    workspace_Database = Source{[Name=P_CatalogName,Kind="Database"]}[Data],
+				    bronze_dshop_Schema = workspace_Database{[Name="bronze_dshop",Kind="Schema"]}[Data],
+				    product_master_Table = bronze_dshop_Schema{[Name="product_master",Kind="Table"]}[Data]
+				in
+				    product_master_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

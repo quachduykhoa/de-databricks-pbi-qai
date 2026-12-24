@@ -1,0 +1,72 @@
+table _Measures
+	lineageTag: 61c7396d-36cf-4fa7-8032-bb6ee91cb343
+
+	measure 'Total Revenue' = SUM(f_shop_sales[total_revenue])
+		formatString: #,0
+		lineageTag: 395d47ad-6115-43de-bde2-4128251cfb50
+
+	measure 'Total Quantity' = SUM(f_shop_sales[total_quantity])
+		formatString: #,0
+		lineageTag: 9d5af071-a5a1-4035-9e9d-cd52b8e630f0
+
+	measure 'Active Selling Shops' = DISTINCTCOUNT(f_shop_sales[shop_id])
+		formatString: 0
+		lineageTag: eef93adb-ec54-4249-b728-342070bde17e
+
+	measure 'Main Shop Revenue' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    d_shop_flc[shop_type] = "Main"
+			)
+		formatString: 0
+		lineageTag: 36cf9936-6543-4443-9ea4-a6a16fcee658
+
+	measure '% Revenue Contribution' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    CALCULATE([Total Revenue], REMOVEFILTERS(d_shop_flc[region]))
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: afb82451-f963-45bc-a442-6f518ae99a6d
+
+	measure 'Revenue MTD' = TOTALMTD([Total Revenue], dim_date[Date])
+		formatString: 0
+		lineageTag: 05388fd6-4d93-4f14-a9be-44a8e3c449e2
+
+	measure 'Revenue Prev Day' = CALCULATE([Total Revenue], DATEADD(dim_date[Date], -1, DAY))
+		formatString: 0
+		lineageTag: 6c34cfc7-5a89-4062-92a0-fc556478d448
+
+	measure 'DoD Growth %' = ```
+			
+			VAR _Curr = [Total Revenue]
+			VAR _Prev = [Revenue Prev Day]
+			RETURN
+			DIVIDE(_Curr - _Prev, _Prev)
+			
+			```
+		lineageTag: 80289292-369d-4ceb-81cb-2fdda95759a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		lineageTag: 0f57c2cc-8a7a-43ee-a712-de7e400ecbf5
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

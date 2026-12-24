@@ -1,0 +1,51 @@
+table agg_region_daily
+	lineageTag: c710634c-e50e-42f9-9fac-c60d2459b63e
+
+	column transaction_date
+		formatString: General Date
+		lineageTag: 5c73121d-52b6-4bb6-a780-4a0eecc14bf7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: f_shop_sales[transaction_date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		lineageTag: cef93eed-b25c-4303-990a-6f976d0f7f07
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: d_shop_flc[region]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalQty
+		formatString: 0
+		lineageTag: 58bf0f53-79ea-4e2f-9026-3441d479da6c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [TotalQty]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalRev
+		formatString: 0
+		lineageTag: 80da8a31-9c60-4597-9101-51a8a7ca1a7b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [TotalRev]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_region_daily = calculated
+		mode: import
+		source =
+				
+				SUMMARIZECOLUMNS(
+				    f_shop_sales[transaction_date],
+				    d_shop_flc[region],
+				    "TotalQty", [Total Quantity],
+				    "TotalRev", [Total Revenue]
+				)
+
+	annotation PBI_Id = a4fd54fa7be248b9ac9cff4a59d8bd1c
+

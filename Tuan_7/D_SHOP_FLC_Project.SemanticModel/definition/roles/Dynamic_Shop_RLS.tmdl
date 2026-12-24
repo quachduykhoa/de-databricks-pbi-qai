@@ -1,0 +1,16 @@
+role Dynamic_Shop_RLS
+	modelPermission: read
+
+	tablePermission d_shop_flc =
+			COUNTROWS(
+			    FILTER(
+			        user_shop_access,
+			        user_shop_access[user_email] = USERPRINCIPALNAME()
+			            && user_shop_access[shop_id] = d_shop_flc[shop_id]
+			    )
+			) > 0
+
+	tablePermission user_shop_access = [user_email] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = e96eacad5a2a4710be0968a22d56d801
+

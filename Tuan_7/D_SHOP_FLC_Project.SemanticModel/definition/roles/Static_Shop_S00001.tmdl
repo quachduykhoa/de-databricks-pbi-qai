@@ -1,0 +1,7 @@
+role Static_Shop_S00001
+	modelPermission: read
+
+	tablePermission d_shop_flc = [shop_id] == "S00001"
+
+	annotation PBI_Id = 447ea58f428643f2bd9379f181dbbb07
+

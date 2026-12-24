@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: vi-VN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["d_shop_flc","f_shop_sales","product_master","RangeStart","RangeEnd","_Measures","user_shop_access","P_HTTPPath","P_ServerHostname","P_CatalogName"]
+
+annotation PBI_ProTooling = ["CalcGroup","DaxQueryView_Desktop","DevMode"]
+
+ref table d_shop_flc
+ref table f_shop_sales
+ref table product_master
+ref table dim_date
+ref table 'Time Calc'
+ref table _Measures
+ref table agg_region_daily
+ref table user_shop_access
+
+ref role Static_Shop_S00001
+ref role Dynamic_Shop_RLS
+
+ref cultureInfo en-US
+

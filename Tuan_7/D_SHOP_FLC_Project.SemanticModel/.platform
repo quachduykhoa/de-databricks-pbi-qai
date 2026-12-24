@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "D_SHOP_FLC_Project"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9388506b-8304-4c2a-b99f-7e7e395fd918"
+  }
+}

@@ -1,0 +1,8 @@
+relationship AutoDetected_859cd2b0-abd6-42cf-9997-14d7118d9a92
+	fromColumn: f_shop_sales.shop_sk
+	toColumn: d_shop_flc.shop_sk
+
+relationship AutoDetected_982a4181-9f48-412c-a54c-ee3052a8542c
+	fromColumn: f_shop_sales.product_id
+	toColumn: product_master.product_id
+
